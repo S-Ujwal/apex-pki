@@ -3,8 +3,8 @@ services:
     name: apex-pki
     runtime: python
     plan: starter
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    buildCommand: python -c "import zipfile; zipfile.ZipFile('apex-pki-render-deploy.zip').extractall('.')" && pip install -r PS2_PKI_Agent_System/requirements.txt
+    startCommand: cd PS2_PKI_Agent_System && uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
       - key: APP_ENV

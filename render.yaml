@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: apex-pki
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_USERNAME
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_CODE_MODEL
+        value: gemini-2.5-flash
+      - key: PKI_DATA_DIR
+        value: /var/data
+    disk:
+      name: apex-pki-data
+      mountPath: /var/data
+      sizeGB: 1
